@@ -99,9 +99,11 @@ a.go:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(20,32,31,.4)}
         : (b.kind === 'tester' ? '<span class="pill test">تجارب</span>' : '<span class="pill">قديمة</span>');
       html +=
         '<div class="card' + (isLive ? ' live' : '') + '">' +
-          '<div class="head"><span class="lab">' + esc(b.label) + '</span>' + badge +
-            (b.name ? '<span class="pill">' + esc(b.name) + '</span>' : '') + '</div>' +
-          (b.note ? '<p class="note">' + esc(b.note) + '</p>' : '') +
+          '<div class="head"><span class="lab">' + esc(b.label) + '</span>' + badge + '</div>' +
+          ((b.name || b.note) ? '<p class="note">' +
+            (b.name ? '<b>' + esc(b.name) + '</b>' : '') +
+            (b.name && b.note ? ' — ' : '') +
+            (b.note ? esc(b.note) : '') + '</p>' : '') +
           '<a class="go" href="' + esc(b.url) + '">افتح ' + esc(b.label) + '</a>' +
         '</div>';
     }
