@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EFE0BE">
+<meta name="robots" content="noindex">
+<title>ايه الإفيه</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--paper:#EFE0BE;--ink:#14201F;--red:#D2232A;--teal:#1E7F72}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{background:radial-gradient(circle,rgba(20,32,31,.05) 1px,transparent 1.2px) 0 0/9px 9px,
+  radial-gradient(120% 70% at 50% -10%,#F8EDD5 0%,#EFE0BE 55%,#E6D5AE 100%);
+  color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;display:flex;align-items:center;justify-content:center;
+  min-height:100dvh;-webkit-font-smoothing:antialiased}
+.box{text-align:center;padding:24px}
+.mark{width:96px;height:96px;display:block;margin:0 auto 14px;border-radius:22px}
+.word{font-weight:900;font-size:30px;line-height:1.2}
+.word em{font-style:normal;color:var(--red)}
+.hint{margin-top:10px;font-size:14px;font-weight:800;color:#6A5A3E}
+.hint a{color:var(--teal);text-decoration:none;border-bottom:3px solid var(--teal)}
+.bar{width:120px;height:6px;border-radius:999px;background:rgba(20,32,31,.15);margin:16px auto 0;overflow:hidden}
+.bar i{display:block;width:40%;height:100%;background:var(--teal);border-radius:999px;animation:sl 1.1s ease-in-out infinite}
+@keyframes sl{0%{transform:translateX(-120%)}100%{transform:translateX(320%)}}
+</style>
+</head>
+<body>
+<div class="box">
+  <img class="mark" src="logo.svg" alt="">
+  <div class="word">ايه <em>الإفيه</em></div>
+  <div class="hint" id="hint">بيفتح اللعبة…</div>
+  <div class="bar"><i></i></div>
+  <noscript><p class="hint"><a href="https://22joeuni.github.io/eh-elfeh-v3/">افتح اللعبة</a></p></noscript>
+</div>
+<script>
+/* اللينك الموحد: بيقرا النسخة اللايف من سوبابيز ويفتحها */
+(function () {
+  var SB = 'https://pafrvbjcejxhthtafgsy.supabase.co';
+  var KEY = 'sb_publishable_I22c_OOIwS0slj7kNybYiA_IExDOsES';
+  var V = {
+    v2: 'https://22joeuni.github.io/eh-elfeh-v2/',
+    v3: 'https://22joeuni.github.io/eh-elfeh-v3/'
+  };
+  var FALLBACK = 'v3';
+  var done = false;
+  function go(k) {
+    if (done) return;
+    done = true;
+    var base = V[k] || V[FALLBACK];
+    location.replace(base + (location.search || '') + (location.hash || ''));
+  }
+  var timer = setTimeout(function () { go(FALLBACK); }, 2500);
+  try {
+    fetch(SB + '/rest/v1/app_settings?select=value&key=eq.live_version', {
+      headers: { apikey: KEY, Authorization: 'Bearer ' + KEY },
+      cache: 'no-store'
+    }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rows) {
+        clearTimeout(timer);
+        go((rows && rows[0] && rows[0].value) || FALLBACK);
+      })
+      .catch(function () { clearTimeout(timer); go(FALLBACK); });
+  } catch (e) { clearTimeout(timer); go(FALLBACK); }
+  document.getElementById('hint').innerHTML =
+    'بيفتح اللعبة… <a href="' + V[FALLBACK] + '">مش بيفتح؟</a>';
+})();
+</script>
+</body>
+</html>
