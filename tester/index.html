@@ -52,6 +52,8 @@ a.go:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(20,32,31,.4)}
 .foot{margin-top:16px;font-size:12.5px;color:var(--dim);font-weight:700;line-height:1.6;text-align:center}
 .foot a{color:var(--teal)}
 .err{background:#FBE3E3;border:2px solid var(--red);border-radius:12px;padding:10px;font-size:13px;font-weight:800;margin-bottom:12px}
+.who{display:flex;align-items:center;gap:8px;justify-content:center;margin:0 0 12px;font-size:12px;font-weight:800;color:var(--dim)}
+.who button{background:none;border:none;color:var(--teal);font-weight:900;font-size:12px;font-family:inherit;text-decoration:underline;padding:2px}
 </style>
 </head>
 <body>
@@ -62,34 +64,26 @@ a.go:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(20,32,31,.4)}
     <div class="tag">نسخة التيستر</div>
   </div>
 
-  <h1>اختار النسخة اللي تجربها</h1>
-  <p class="lede">دي صفحة التيستر — مفيش حاجة بتفتح لوحدها. دوس على النسخة اللي عايزها.</p>
-
-  <div id="list"><p class="lede">بيحمّل النسخ…</p></div>
-
-  <p class="foot" id="foot">النسخة اللايف هي اللي الناس بتلعب عليها. <a href="../">اللينك الموحد</a></p>
+  <div id="view"><p class="lede">بنتأكد من حسابك…</p></div>
 </div>
 
+<script src="../gate.js?v=1"></script>
 <script>
 (function () {
   var SB = 'https://pafrvbjcejxhthtafgsy.supabase.co';
   var KEY = 'sb_publishable_I22c_OOIwS0slj7kNybYiA_IExDOsES';
   var LIST_URL = '../versions.json';
-  /* لو الليست نفسها مش راضية تتحمّل، الصفحة بتفضل شغالة بالقايمة دي */
   var FALLBACK = [
     { key: 'v4', label: 'v0.4', name: 'تجارب', url: 'https://22joeuni.github.io/eh-elfeh-v4/', note: 'فيها وضع «علي صوتك» اللي بيحدد الإجابة.', kind: 'tester' },
     { key: 'v3', label: 'v0.3', name: 'الحسابات والشلل', url: 'https://22joeuni.github.io/eh-elfeh-v3/', note: 'النسخة اللي الناس بتلعب عليها.', kind: 'live' }
   ];
+  var view = document.getElementById('view');
+  var esc = GATE.esc;
 
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
-
-  function render(builds, liveKey, listOk) {
-    var box = document.getElementById('list');
-    var html = '';
+  function renderList(builds, liveKey, listOk, who) {
+    var html = '<h1>اختار النسخة اللي تجربها</h1>' +
+      '<p class="lede">دي صفحة التيستر — مفيش حاجة بتفتح لوحدها. دوس على النسخة اللي عايزها.</p>' +
+      (who ? '<div class="who"><span>داخل بحساب: ' + esc(who) + '</span><button id="g-out" type="button">خروج</button></div>' : '');
     if (!listOk) html += '<div class="err">قايمة النسخ مش راضية تتحمّل، دي النسخ المعروفة.</div>';
     for (var i = 0; i < builds.length; i++) {
       var b = builds[i];
@@ -107,9 +101,10 @@ a.go:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(20,32,31,.4)}
           '<a class="go" href="' + esc(b.url) + '">افتح ' + esc(b.label) + '</a>' +
         '</div>';
     }
-    box.innerHTML = html;
-    document.getElementById('foot').innerHTML =
-      'النسخة اللايف هي اللي الناس بتلعب عليها. <a href="../">اللينك الموحد</a>';
+    html += '<p class="foot">النسخة اللايف هي اللي الناس بتلعب عليها. <a href="../">اللينك الموحد</a></p>';
+    view.innerHTML = html;
+    var out = document.getElementById('g-out');
+    if (out) out.addEventListener('click', function () { GATE.signOut(); location.reload(); });
   }
 
   function readLive() {
@@ -123,16 +118,28 @@ a.go:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(20,32,31,.4)}
     } catch (e) { return Promise.resolve(null); }
   }
 
-  fetch(LIST_URL, { cache: 'no-store' })
-    .then(function (r) { if (!r.ok) throw new Error('list'); return r.json(); })
-    .then(function (data) {
-      var builds = (data && data.builds) || [];
-      if (!builds.length) throw new Error('empty');
-      return readLive().then(function (live) { render(builds, live, true); });
-    })
-    .catch(function () {
-      readLive().then(function (live) { render(FALLBACK, live, false); });
-    });
+  function loadList(who) {
+    fetch(LIST_URL, { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('list'); return r.json(); })
+      .then(function (data) {
+        var builds = (data && data.builds) || [];
+        if (!builds.length) throw new Error('empty');
+        return readLive().then(function (live) { renderList(builds, live, true, who); });
+      })
+      .catch(function () {
+        readLive().then(function (live) { renderList(FALLBACK, live, false, who); });
+      });
+  }
+
+  function locked(res) {
+    view.innerHTML = GATE.lockedHtml(res);
+    GATE.wire(function (ok) { loadList(ok && ok.email); });
+  }
+
+  GATE.check().then(function (res) {
+    if (res && res.ok) return loadList(res.email);
+    locked(res || { reason: 'signed_out' });
+  }).catch(function () { locked({ reason: 'signed_out' }); });
 })();
 </script>
 </body>
