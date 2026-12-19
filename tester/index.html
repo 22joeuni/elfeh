@@ -96,7 +96,7 @@ a.go:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(20,32,31,.4)}
       var isLive = liveKey ? b.key === liveKey : b.kind === 'live';
       var badge = isLive
         ? '<span class="pill live">اللايف دلوقتي</span>'
-        : (b.kind === 'tester' ? '<span class="pill test">تجارب</span>' : '<span class="pill">قديمة</span>');
+        : (b.kind === 'tester' ? '<span class="pill test">للتيستر</span>' : '<span class="pill">قديمة</span>');
       html +=
         '<div class="card' + (isLive ? ' live' : '') + '">' +
           '<div class="head"><span class="lab">' + esc(b.label) + '</span>' + badge + '</div>' +
