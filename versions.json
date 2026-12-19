@@ -1,0 +1,29 @@
+{
+  "updated": "2026-12-19",
+  "builds": [
+    {
+      "key": "v4",
+      "label": "v0.4",
+      "name": "تجارب",
+      "url": "https://22joeuni.github.io/eh-elfeh-v4/",
+      "note": "فيها وضع «علي صوتك» اللي بيحدد الإجابة مش الصوت بس، وداشبورد الشلل آخر ٧ أيام.",
+      "kind": "tester"
+    },
+    {
+      "key": "v3",
+      "label": "v0.3",
+      "name": "الحسابات والشلل",
+      "url": "https://22joeuni.github.io/eh-elfeh-v3/",
+      "note": "النسخة اللي الناس بتلعب عليها دلوقتي: ٤ ألعاب + حسابات وشلل.",
+      "kind": "live"
+    },
+    {
+      "key": "v2",
+      "label": "v0.2",
+      "name": "القديمة",
+      "url": "https://22joeuni.github.io/eh-elfeh-v2/",
+      "note": "أقدم نسخة منشورة وفيها الموسيقى. للرجوع بس.",
+      "kind": "old"
+    }
+  ]
+}
