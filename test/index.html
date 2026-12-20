@@ -105,7 +105,8 @@ a.go:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(20,32,31,.4)}
           '<a class="go" href="' + esc(b.url) + '">افتح ' + esc(b.label) + '</a>' +
         '</div>';
     }
-    html += '<p class="foot">النسخة اللايف هي اللي الناس بتلعب عليها. <a href="../">اللينك الموحد</a></p>';
+    html += '<p class="foot">النسخة اللايف هي اللي الناس بتلعب عليها. <a href="../">اللينك الموحد</a></p>' +
+      '<p class="foot" style="opacity:.6;font-size:11px">صفحة التيستر · build 2</p>';
     view.innerHTML = html;
     var out = document.getElementById('g-out');
     if (out) out.addEventListener('click', function () { GATE.signOut(); location.reload(); });
