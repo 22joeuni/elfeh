@@ -7,7 +7,8 @@
       "name": "تجارب",
       "url": "https://22joeuni.github.io/eh-elfeh-v4/",
       "note": "فيها وضع «علي صوتك» اللي بيحدد الإجابة مش الصوت بس، وداشبورد الشلل آخر ٧ أيام.",
-      "kind": "tester"
+      "kind": "tester",
+      "tag": "معطل"
     },
     {
       "key": "v041",
@@ -15,7 +16,8 @@
       "name": "نسخة محفوظة",
       "url": "https://22joeuni.github.io/eh-elfeh-v041/",
       "note": "نسخة v0.4 زي ما كانت شغالة يوم ٢٠ ديسمبر. لو أي حاجة باظت في التجارب، ارجع هنا.",
-      "kind": "backup"
+      "kind": "backup",
+      "tag": "تست"
     },
     {
       "key": "v3",

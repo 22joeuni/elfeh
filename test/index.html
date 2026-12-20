@@ -41,6 +41,7 @@ h1{font-size:26px;line-height:1.15;margin:6px 0 4px;font-weight:900}
 .pill{font-weight:900;font-size:11px;padding:4px 9px;border-radius:999px;background:rgba(20,32,31,.1);color:var(--dim)}
 .pill.live{background:var(--teal);color:#fff}
 .pill.test{background:var(--red);color:#fff}
+.pill.off{background:#8A8378;color:#fff}
 .note{margin:0 0 12px;font-size:13.5px;line-height:1.55;color:var(--dim);font-weight:700}
 a.go{
   display:block;text-align:center;text-decoration:none;font-weight:900;font-size:17px;
@@ -74,7 +75,8 @@ a.go:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(20,32,31,.4)}
   var KEY = 'sb_publishable_I22c_OOIwS0slj7kNybYiA_IExDOsES';
   var LIST_URL = '../versions.json';
   var FALLBACK = [
-    { key: 'v4', label: 'v0.4', name: 'تجارب', url: 'https://22joeuni.github.io/eh-elfeh-v4/', note: 'فيها وضع «علي صوتك» اللي بيحدد الإجابة.', kind: 'tester' },
+    { key: 'v4', label: 'v0.4', name: 'تجارب', tag: 'معطل', url: 'https://22joeuni.github.io/eh-elfeh-v4/', note: 'فيها وضع «علي صوتك» اللي بيحدد الإجابة.', kind: 'tester' },
+    { key: 'v041', label: 'v0.4.1', name: 'نسخة محفوظة', tag: 'تست', url: 'https://22joeuni.github.io/eh-elfeh-v041/', note: 'نسخة v0.4 زي ما كانت شغالة يوم ٢٠ ديسمبر.', kind: 'backup' },
     { key: 'v3', label: 'v0.3', name: 'الحسابات والشلل', url: 'https://22joeuni.github.io/eh-elfeh-v3/', note: 'النسخة اللي الناس بتلعب عليها.', kind: 'live' }
   ];
   var view = document.getElementById('view');
@@ -90,8 +92,9 @@ a.go:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(20,32,31,.4)}
       var isLive = liveKey ? b.key === liveKey : b.kind === 'live';
       var badge = isLive
         ? '<span class="pill live">اللايف دلوقتي</span>'
-        : (b.kind === 'tester' ? '<span class="pill test">للتيستر</span>'
-          : b.kind === 'backup' ? '<span class="pill">محفوظة</span>' : '<span class="pill">قديمة</span>');
+        : (b.tag ? '<span class="pill off">' + esc(b.tag) + '</span>'
+          : (b.kind === 'tester' ? '<span class="pill test">للتيستر</span>'
+            : b.kind === 'backup' ? '<span class="pill">محفوظة</span>' : '<span class="pill">قديمة</span>'));
       html +=
         '<div class="card' + (isLive ? ' live' : '') + '">' +
           '<div class="head"><span class="lab">' + esc(b.label) + '</span>' + badge + '</div>' +
