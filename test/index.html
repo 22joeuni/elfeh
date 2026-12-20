@@ -79,7 +79,8 @@ a.go:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(20,32,31,.4)}
     { key: 'v042', label: 'v0.4.2', name: 'نسخة التجارب', tag: 'تست', url: 'https://22joeuni.github.io/eh-elfeh-v042/', note: 'فيها إصلاح السمّاع في المتصفح.', kind: 'tester' },
     { key: 'v4', label: 'v0.4', name: 'تجارب', tag: 'معطل', url: 'https://22joeuni.github.io/eh-elfeh-v4/', note: 'فيها وضع «علي صوتك» اللي بيحدد الإجابة.', kind: 'tester' },
     { key: 'v041', label: 'v0.4.1', name: 'نسخة محفوظة', tag: 'تست', url: 'https://22joeuni.github.io/eh-elfeh-v041/', note: 'نسخة v0.4 زي ما كانت شغالة يوم ٢٠ ديسمبر.', kind: 'backup' },
-    { key: 'v3', label: 'v0.3', name: 'الحسابات والشلل', url: 'https://22joeuni.github.io/eh-elfeh-v3/', note: 'النسخة اللي الناس بتلعب عليها.', kind: 'live' }
+    { key: 'v3', label: 'v0.3', name: 'الحسابات والشلل', url: 'https://22joeuni.github.io/eh-elfeh-v3/', note: 'النسخة اللي الناس بتلعب عليها.', kind: 'live' },
+    { key: 'v2', label: 'v0.2', name: 'النسخة الأولى', url: 'https://22joeuni.github.io/eh-elfeh-v2/', note: 'النسخة الأولى — بالموسيقى.', kind: 'old' }
   ];
   var view = document.getElementById('view');
   var esc = GATE.esc;
@@ -109,7 +110,7 @@ a.go:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(20,32,31,.4)}
         '</div>';
     }
     html += '<p class="foot">النسخة اللايف هي اللي الناس بتلعب عليها. <a href="../">اللينك الموحد</a></p>' +
-      '<p class="foot" style="opacity:.6;font-size:11px">صفحة التيستر · build 4</p>';
+      '<p class="foot" style="opacity:.6;font-size:11px">صفحة التيستر · build 5</p>';
     view.innerHTML = html;
     var out = document.getElementById('g-out');
     if (out) out.addEventListener('click', function () { GATE.signOut(); location.reload(); });
@@ -142,7 +143,13 @@ a.go:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(20,32,31,.4)}
   }
 
   function locked(res) {
-    view.innerHTML = GATE.lockedHtml(res);
+    view.innerHTML = GATE.lockedHtml(res) +
+      '<p class="foot"><a href="#" id="g-back">رجوع لقايمة النسخ</a></p>';
+    var back = document.getElementById('g-back');
+    if (back) back.addEventListener('click', function (e) {
+      e.preventDefault();
+      loadList(null);
+    });
     GATE.wire(function (ok) { loadList(ok && ok.email); });
   }
 
