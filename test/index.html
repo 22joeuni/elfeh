@@ -84,10 +84,11 @@ a.go:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(20,32,31,.4)}
   var view = document.getElementById('view');
   var esc = GATE.esc;
 
-  function renderList(builds, liveKey, listOk, who) {
+  function renderList(builds, liveKey, listOk, who, canSignIn) {
     var html = '<h1>اختار النسخة اللي تجربها</h1>' +
       '<p class="lede">دي صفحة التيستر — مفيش حاجة بتفتح لوحدها. دوس على النسخة اللي عايزها.</p>' +
-      (who ? '<div class="who"><span>داخل بحساب: ' + esc(who) + '</span><button id="g-out" type="button">خروج</button></div>' : '');
+      (who ? '<div class="who"><span>داخل بحساب: ' + esc(who) + '</span><button id="g-out" type="button">خروج</button></div>' : '') +
+      (canSignIn ? '<div class="who" style="margin-bottom:10px"><span>النسخ المقفولة (v0.4 وطالع) بتطلب تسجيل دخول.</span><button id="g-in2" type="button">دخول</button></div>' : '');
     if (!listOk) html += '<div class="err">قايمة النسخ مش راضية تتحمّل، دي النسخ المعروفة.</div>';
     for (var i = 0; i < builds.length; i++) {
       var b = builds[i];
@@ -108,10 +109,12 @@ a.go:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(20,32,31,.4)}
         '</div>';
     }
     html += '<p class="foot">النسخة اللايف هي اللي الناس بتلعب عليها. <a href="../">اللينك الموحد</a></p>' +
-      '<p class="foot" style="opacity:.6;font-size:11px">صفحة التيستر · build 3</p>';
+      '<p class="foot" style="opacity:.6;font-size:11px">صفحة التيستر · build 4</p>';
     view.innerHTML = html;
     var out = document.getElementById('g-out');
     if (out) out.addEventListener('click', function () { GATE.signOut(); location.reload(); });
+    var si = document.getElementById('g-in2');
+    if (si) si.addEventListener('click', function () { locked({ reason: 'signed_out' }); });
   }
 
   function readLive() {
@@ -131,10 +134,10 @@ a.go:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(20,32,31,.4)}
       .then(function (data) {
         var builds = (data && data.builds) || [];
         if (!builds.length) throw new Error('empty');
-        return readLive().then(function (live) { renderList(builds, live, true, who); });
+        return readLive().then(function (live) { renderList(builds, live, true, who, !who); });
       })
       .catch(function () {
-        readLive().then(function (live) { renderList(FALLBACK, live, false, who); });
+        readLive().then(function (live) { renderList(FALLBACK, live, false, who, !who); });
       });
   }
 
@@ -143,10 +146,12 @@ a.go:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(20,32,31,.4)}
     GATE.wire(function (ok) { loadList(ok && ok.email); });
   }
 
+  /* الصفحة دي بقت باب التيست الوحيد: لازم تفتح باردة من غير جلسة،
+     فبنعرض كل النسخ على طول. النسخ المقفولة نفسها هي اللي بتطلب الدخول. */
   GATE.check().then(function (res) {
     if (res && res.ok) return loadList(res.email);
-    locked(res || { reason: 'signed_out' });
-  }).catch(function () { locked({ reason: 'signed_out' }); });
+    loadList(null);
+  }).catch(function () { loadList(null); });
 })();
 </script>
 </body>
